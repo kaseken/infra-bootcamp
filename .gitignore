@@ -1,0 +1,30 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+# .terraform.lock.hcl はプロバイダのバージョン固定のためコミットする
+
+# 環境ごとの値（プロジェクトID・ドメインなど）。サンプルだけコミットする
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# 認証情報（サービスアカウントキーは使わない方針だが、誤コミット防止）
+*-key.json
+credentials*.json
+
+# エージェント向けローカルメモ
+AGENT.local.md
+CLAUDE.local.md
+
+# OS / エディタ
+.DS_Store
+.idea/
