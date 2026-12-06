@@ -21,7 +21,7 @@ TF_VARS := -var-file=$(abspath $(VAR_FILE)) -var=gitops_revision=$(GITOPS_REVISI
 
 .PHONY: up down init wait-ready wait-lb-deleted
 
-# Creates everything, then waits until the API answers over HTTPS.
+# Creates everything, then waits until the API and database are ready over HTTPS.
 up: init
 	$(TF) apply -input=false -auto-approve $(TF_VARS)
 	$(MAKE) wait-ready
@@ -38,9 +38,9 @@ init:
 
 wait-ready:
 	@host=$$($(TF) output -raw api_hostname); \
-	echo "Waiting for https://$$host/ ..."; \
+	echo "Waiting for https://$$host/readyz ..."; \
 	for i in $$(seq 1 60); do \
-	  if curl -fsS --max-time 10 -o /dev/null "https://$$host/"; then echo "Ready."; exit 0; fi; \
+	  if curl -fsS --max-time 10 -o /dev/null "https://$$host/readyz"; then echo "Ready."; exit 0; fi; \
 	  sleep 20; \
 	done; \
 	echo "Timed out waiting for https://$$host/"; exit 1

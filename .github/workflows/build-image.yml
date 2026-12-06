@@ -1,8 +1,5 @@
-# Builds the gke-api image when its code changes, pushes it to Artifact
-# Registry tagged with the commit SHA. Once the deployment uses this image,
-# opens a pull request updating its tag (Argo CD syncs the branch on merge).
-# Until Cloud SQL and DB authentication are ready, keep the hello-app
-# placeholder and skip the deployment update.
+# Builds the API image, pushes it to Artifact Registry with its commit SHA,
+# and proposes the same image for the API and migration Job via Kustomize.
 name: build-image
 on:
   push:
@@ -21,7 +18,7 @@ concurrency:
 env:
   REGISTRY: asia-northeast1-docker.pkg.dev
   IMAGE: asia-northeast1-docker.pkg.dev/infra-bootcamp-kaseken/images/gke-api/app
-  # Workload identity pool in project kaseken-org (managed in kaseken-org's terraform/admin).
+  # Workload identity pool in project kaseken-org (managed in kaseken-org's terraform/org/admin).
   WIF_PROVIDER: projects/199973944897/locations/global/workloadIdentityPools/github/providers/github
 jobs:
   build:
@@ -78,11 +75,10 @@ jobs:
           SHA: ${{ github.sha }}
           REPO: ${{ github.repository }}
         run: |
-          manifest=trainings/gke-api/k8s/deployment.yaml
-          image_pattern=${IMAGE//./\\.}
-          sed -i "s#^\([[:space:]]*image: \)${image_pattern}:.*#\1${IMAGE}:${SHA}#" "$manifest"
+          manifest=trainings/gke-api/k8s/kustomization.yaml
+          sed -i "s#^\([[:space:]]*newTag: \).*#\1${SHA}#" "$manifest"
           if git diff --quiet -- "$manifest"; then
-            echo "No deployment image change (placeholder image or tag already current)."
+            echo "The deployment image tag is already current."
             exit 0
           fi
           branch="bump-image/gke-api-${SHA:0:7}"

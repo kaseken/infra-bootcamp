@@ -5,6 +5,7 @@ resource "google_project_service" "this" {
     "container.googleapis.com",
     "certificatemanager.googleapis.com",
     "iam.googleapis.com",
+    "iamcredentials.googleapis.com",
     "sqladmin.googleapis.com",
     "servicenetworking.googleapis.com",
   ])
