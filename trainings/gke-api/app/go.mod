@@ -1,4 +1,4 @@
-module github.com/kaseken/infra-bootcamp/trainings/01-gke-api/app
+module github.com/kaseken/infra-bootcamp/trainings/gke-api/app
 
 go 1.27.3
 

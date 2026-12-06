@@ -2,7 +2,7 @@
 # recreated with the same identity and permissions.
 resource "google_service_account" "gke_node" {
   account_id   = "gke-node"
-  display_name = "GKE nodes (01-gke-api)"
+  display_name = "GKE nodes (gke-api)"
 
   depends_on = [google_project_service.this]
 }

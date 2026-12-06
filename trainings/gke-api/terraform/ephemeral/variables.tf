@@ -53,5 +53,5 @@ variable "gitops_revision" {
 variable "gitops_path" {
   description = "Directory of Kubernetes manifests in the repository."
   type        = string
-  default     = "trainings/01-gke-api/k8s"
+  default     = "trainings/gke-api/k8s"
 }
