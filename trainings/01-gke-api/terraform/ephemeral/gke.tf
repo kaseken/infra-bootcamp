@@ -1,4 +1,4 @@
-# Created in the persistent layer (10-foundation).
+# Created in the persistent layer.
 data "google_service_account" "gke_node" {
   account_id = "gke-node"
 }

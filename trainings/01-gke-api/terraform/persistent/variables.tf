@@ -10,7 +10,7 @@ variable "region" {
 }
 
 variable "dns_zone_name" {
-  description = "Shared Cloud DNS zone (created in common/terraform/foundation) for training records."
+  description = "Shared Cloud DNS zone (created in common/terraform/persistent) for training records."
   type        = string
   default     = "lab"
 }

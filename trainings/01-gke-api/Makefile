@@ -4,7 +4,7 @@
 #   make up   VAR_FILE=/path/terraform.tfvars BACKEND_CONFIG=/path/backend.tfbackend
 #   make down VAR_FILE=/path/terraform.tfvars BACKEND_CONFIG=/path/backend.tfbackend
 
-PLATFORM := terraform/20-platform
+EPHEMERAL := terraform/ephemeral
 
 ifndef VAR_FILE
 $(error VAR_FILE is required)
@@ -16,7 +16,7 @@ endif
 # Argo CD follows the branch that is checked out (or the commit, if detached).
 GITOPS_REVISION ?= $(shell git symbolic-ref -q --short HEAD || git rev-parse HEAD)
 
-TF      := terraform -chdir=$(PLATFORM)
+TF      := terraform -chdir=$(EPHEMERAL)
 TF_VARS := -var-file=$(abspath $(VAR_FILE)) -var=gitops_revision=$(GITOPS_REVISION)
 
 .PHONY: up down init wait-ready wait-lb-deleted

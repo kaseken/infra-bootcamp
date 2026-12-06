@@ -4,12 +4,12 @@ kind: Gateway
 metadata:
   name: api
   annotations:
-    # Certificate map created in the persistent layer (10-foundation).
+    # Certificate map created in the persistent layer.
     networking.gke.io/certmap: api
 spec:
   gatewayClassName: gke-l7-global-external-managed
   addresses:
-    # Global address reserved in the ephemeral layer (20-platform).
+    # Global address reserved in the ephemeral layer.
     - type: NamedAddress
       value: api
   listeners:
