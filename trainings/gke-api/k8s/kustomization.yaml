@@ -7,6 +7,7 @@ resources:
   - gateway.yaml
   - httproute.yaml
   - healthcheck.yaml
+  - secret-provider-class.yaml
 images:
   - name: gke-api-app
     newName: asia-northeast1-docker.pkg.dev/infra-bootcamp-kaseken/images/gke-api/app

@@ -6,6 +6,9 @@
 // The database is configured with the standard libpq environment variables
 // (PGHOST, PGPORT, PGUSER, PGDATABASE, ...). On GKE, the Cloud SQL Auth Proxy
 // sidecar listens on localhost and logs in with IAM, so no password is set.
+//
+// Requests other than health checks need the X-API-Key header. The key is read
+// from API_KEY_FILE (on GKE, mounted from Secret Manager) or API_KEY (local).
 package main
 
 import (
@@ -59,7 +62,11 @@ func run() error {
 		slog.Info("schema is up to date")
 		return nil
 	}
-	return serve(ctx, NewHandler(store))
+	keys, err := KeySourceFromEnv()
+	if err != nil {
+		return err
+	}
+	return serve(ctx, RequireAPIKey(keys, NewHandler(store)))
 }
 
 func waitForDatabase(ctx context.Context, pool *pgxpool.Pool) error {

@@ -1,16 +1,16 @@
 # Checks the gke-api application code: formatting, go vet and unit tests.
 # Needs no credentials.
-name: test-app
+name: test-gke-api
 on:
   pull_request:
     paths:
       - "trainings/gke-api/app/**"
-      - ".github/workflows/test-app.yml"
+      - ".github/workflows/test-gke-api.yml"
   push:
     branches: [main, feature/01-gke-api]
     paths:
       - "trainings/gke-api/app/**"
-      - ".github/workflows/test-app.yml"
+      - ".github/workflows/test-gke-api.yml"
 permissions:
   contents: read
 jobs:

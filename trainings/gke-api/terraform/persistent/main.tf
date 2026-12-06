@@ -8,6 +8,7 @@ resource "google_project_service" "this" {
     "iamcredentials.googleapis.com",
     "sqladmin.googleapis.com",
     "servicenetworking.googleapis.com",
+    "secretmanager.googleapis.com",
   ])
 
   service = each.value

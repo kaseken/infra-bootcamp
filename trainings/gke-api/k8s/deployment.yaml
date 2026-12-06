@@ -72,6 +72,13 @@ spec:
           envFrom:
             - configMapRef:
                 name: database
+          env:
+            - name: API_KEY_FILE
+              value: /var/run/secrets/api/api-key
+          volumeMounts:
+            - name: api-key
+              mountPath: /var/run/secrets/api
+              readOnly: true
           ports:
             - name: http
               containerPort: 8080
@@ -101,3 +108,10 @@ spec:
             readOnlyRootFilesystem: true
             capabilities:
               drop: [ALL]
+      volumes:
+        - name: api-key
+          csi:
+            driver: secrets-store-gke.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: api-key

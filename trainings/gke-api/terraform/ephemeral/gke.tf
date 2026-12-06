@@ -49,6 +49,16 @@ resource "google_container_cluster" "main" {
     channel = "CHANNEL_STANDARD"
   }
 
+  # Mounts Secret Manager secrets (the API key) into Pods; re-reads them
+  # periodically so a rotated key reaches running Pods.
+  secret_manager_config {
+    enabled = true
+    rotation_config {
+      enabled           = true
+      rotation_interval = "120s"
+    }
+  }
+
   datapath_provider = "ADVANCED_DATAPATH" # GKE Dataplane V2
 }
 
