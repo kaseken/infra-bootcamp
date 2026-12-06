@@ -4,6 +4,9 @@ resource "google_project_service" "this" {
   for_each = toset([
     "storage.googleapis.com",
     "dns.googleapis.com",
+    # Required by callers whose identity lives in this project (e.g. the CI
+    # service account), as API usage is attributed to their own project.
+    "cloudresourcemanager.googleapis.com",
   ])
 
   service = each.value
