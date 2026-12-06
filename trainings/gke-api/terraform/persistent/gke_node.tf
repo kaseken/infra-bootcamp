@@ -13,3 +13,11 @@ resource "google_project_iam_member" "gke_node_default" {
   role    = "roles/container.defaultNodeServiceAccount"
   member  = google_service_account.gke_node.member
 }
+
+# Lets nodes pull images from the shared repository (common/terraform/persistent).
+resource "google_artifact_registry_repository_iam_member" "gke_node_images" {
+  repository = "images"
+  location   = var.region
+  role       = "roles/artifactregistry.reader"
+  member     = google_service_account.gke_node.member
+}
