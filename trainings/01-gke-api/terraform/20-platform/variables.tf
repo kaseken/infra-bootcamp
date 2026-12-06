@@ -38,3 +38,20 @@ variable "api_host_label" {
   type        = string
   default     = "api"
 }
+
+variable "gitops_repo_url" {
+  description = "Git repository that Argo CD syncs from."
+  type        = string
+  default     = "https://github.com/kaseken/infra-bootcamp.git"
+}
+
+variable "gitops_revision" {
+  description = "Branch, tag or commit that Argo CD syncs (set by the Makefile)."
+  type        = string
+}
+
+variable "gitops_path" {
+  description = "Directory of Kubernetes manifests in the repository."
+  type        = string
+  default     = "trainings/01-gke-api/k8s"
+}

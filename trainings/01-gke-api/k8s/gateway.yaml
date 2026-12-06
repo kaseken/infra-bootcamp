@@ -1,0 +1,18 @@
+# Global external Application Load Balancer, created and managed by GKE.
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: api
+  annotations:
+    # Certificate map created in the persistent layer (10-foundation).
+    networking.gke.io/certmap: api
+spec:
+  gatewayClassName: gke-l7-global-external-managed
+  addresses:
+    # Global address reserved in the ephemeral layer (20-platform).
+    - type: NamedAddress
+      value: api
+  listeners:
+    - name: https
+      protocol: HTTPS
+      port: 443
