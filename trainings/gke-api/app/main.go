@@ -34,7 +34,13 @@ func run() error {
 	defer stop()
 
 	// Empty connection string: settings come from PG* environment variables.
-	pool, err := pgxpool.New(ctx, "")
+	config, err := pgxpool.ParseConfig("")
+	if err != nil {
+		return err
+	}
+	// Keep two replicas and a migration Job within the small DB's connection budget.
+	config.MaxConns = 4
+	pool, err := pgxpool.NewWithConfig(ctx, config)
 	if err != nil {
 		return err
 	}
@@ -42,13 +48,33 @@ func run() error {
 	store := NewPostgresStore(pool)
 
 	if len(os.Args) > 1 && os.Args[1] == "migrate" {
-		if err := store.Migrate(ctx); err != nil {
+		migrationCtx, cancel := context.WithTimeout(ctx, 2*time.Minute)
+		defer cancel()
+		if err := waitForDatabase(migrationCtx, pool); err != nil {
+			return err
+		}
+		if err := store.Migrate(migrationCtx, os.Getenv("RUNTIME_DB_USER")); err != nil {
 			return err
 		}
 		slog.Info("schema is up to date")
 		return nil
 	}
 	return serve(ctx, NewHandler(store))
+}
+
+func waitForDatabase(ctx context.Context, pool *pgxpool.Pool) error {
+	ticker := time.NewTicker(2 * time.Second)
+	defer ticker.Stop()
+	for {
+		if err := pool.Ping(ctx); err == nil {
+			return nil
+		}
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case <-ticker.C:
+		}
+	}
 }
 
 // serve runs the server until ctx is canceled (SIGTERM from Kubernetes), then

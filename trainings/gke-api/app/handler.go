@@ -1,12 +1,14 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"log/slog"
 	"net/http"
 	"strconv"
 	"strings"
+	"time"
 )
 
 const maxNameLength = 255
@@ -19,6 +21,7 @@ func NewHandler(store Store) http.Handler {
 	h := &Handler{store: store}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", h.healthz)
+	mux.HandleFunc("GET /readyz", h.readyz)
 	mux.HandleFunc("GET /items", h.list)
 	mux.HandleFunc("POST /items", h.create)
 	mux.HandleFunc("GET /items/{id}", h.get)
@@ -30,6 +33,18 @@ func NewHandler(store Store) http.Handler {
 // healthz reports that the process is serving. It does not check the
 // database, so a database outage does not make Kubernetes restart the Pods.
 func (h *Handler) healthz(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusOK)
+}
+
+// readyz removes this Pod from service while its database is unavailable.
+// Liveness stays independent so a database outage does not restart the API.
+func (h *Handler) readyz(w http.ResponseWriter, r *http.Request) {
+	ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
+	defer cancel()
+	if err := h.store.Ping(ctx); err != nil {
+		http.Error(w, "database unavailable", http.StatusServiceUnavailable)
+		return
+	}
 	w.WriteHeader(http.StatusOK)
 }
 

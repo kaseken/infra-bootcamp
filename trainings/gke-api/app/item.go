@@ -17,6 +17,7 @@ var ErrNotFound = errors.New("item not found")
 
 // Store persists items. The production implementation is PostgresStore.
 type Store interface {
+	Ping(ctx context.Context) error
 	List(ctx context.Context) ([]Item, error)
 	Get(ctx context.Context, id int64) (Item, error)
 	Create(ctx context.Context, name string) (Item, error)

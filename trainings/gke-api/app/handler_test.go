@@ -22,6 +22,8 @@ func newMemStore() *memStore {
 	return &memStore{nextID: 1, items: map[int64]Item{}}
 }
 
+func (s *memStore) Ping(ctx context.Context) error { return nil }
+
 func (s *memStore) List(ctx context.Context) ([]Item, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
