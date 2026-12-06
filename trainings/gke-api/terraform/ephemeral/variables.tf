@@ -27,6 +27,12 @@ variable "machine_type" {
   default     = "e2-standard-2"
 }
 
+variable "database_tier" {
+  description = "Cloud SQL machine tier. The default is a small shared-core instance for disposable training, without an availability SLA."
+  type        = string
+  default     = "db-f1-micro"
+}
+
 variable "dns_zone_name" {
   description = "Shared Cloud DNS zone (created in common/terraform/persistent) for training records."
   type        = string
