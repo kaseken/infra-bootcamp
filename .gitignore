@@ -27,6 +27,7 @@ credentials*.json
 AGENT.local.md
 CLAUDE.local.md
 .claude/settings.local.json
+.codex/
 
 # OS / エディタ
 .DS_Store
