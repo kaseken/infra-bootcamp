@@ -1,6 +1,6 @@
 # Builds the API image, pushes it to Artifact Registry with its commit SHA,
 # and proposes the same image for the API and migration Job via Kustomize.
-name: build-image
+name: gke-api-build-image
 on:
   push:
     branches:
@@ -9,11 +9,11 @@ on:
       - feature/01-gke-api
     paths:
       - "trainings/gke-api/app/**"
-      - ".github/workflows/build-image.yml"
+      - ".github/workflows/gke-api-build-image.yml"
 # Nothing by default; each job requests only what it needs.
 permissions: {}
 concurrency:
-  group: build-image-${{ github.ref }}
+  group: gke-api-build-image-${{ github.ref }}
   cancel-in-progress: false
 env:
   REGISTRY: asia-northeast1-docker.pkg.dev

@@ -10,7 +10,7 @@ resource "google_artifact_registry_repository" "images" {
   repository_id = "images"
   location      = var.region
   format        = "DOCKER"
-  description   = "Container images built by .github/workflows/build-image.yml"
+  description   = "Container images built by the trainings' GitHub Actions workflows"
 
   # Tags are commit SHAs; a pushed tag never points to another image.
   docker_config {
@@ -37,7 +37,8 @@ resource "google_artifact_registry_repository" "images" {
 }
 
 # The image-builder service account (created in kaseken-org's terraform/admin)
-# is used by build-image.yml and may only push to this repository.
+# is used by the trainings' image workflows (such as gke-api-build-image.yml)
+# and may only push to this repository.
 resource "google_artifact_registry_repository_iam_member" "image_builder" {
   repository = google_artifact_registry_repository.images.name
   location   = google_artifact_registry_repository.images.location
