@@ -1,0 +1,5 @@
+apiVersion: v2
+name: application-bootstrap
+description: Kubernetes identities and database settings for the gke-api training.
+type: application
+version: 0.1.0

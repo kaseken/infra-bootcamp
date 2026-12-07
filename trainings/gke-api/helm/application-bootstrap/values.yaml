@@ -1,0 +1,8 @@
+accounts:
+  api: ""
+  migrator: ""
+database:
+  connectionName: ""
+  name: ""
+  user: ""
+  migrator: ""

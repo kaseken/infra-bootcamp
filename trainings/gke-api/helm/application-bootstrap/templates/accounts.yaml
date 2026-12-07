@@ -1,0 +1,10 @@
+{{- range $name, $email := .Values.accounts }}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ $name }}
+  annotations:
+    iam.gke.io/gcp-service-account: {{ required "A Google service account is required" $email | quote }}
+automountServiceAccountToken: false
+{{- end }}

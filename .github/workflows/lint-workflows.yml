@@ -1,0 +1,58 @@
+name: lint-workflows
+on:
+  pull_request:
+    paths:
+      - ".github/**"
+  push:
+    branches: [main]
+    paths:
+      - ".github/**"
+# Nothing by default; each job requests only what it needs.
+permissions: {}
+env:
+  # Go tools are installed with `go install`, which verifies module checksums
+  # against the Go checksum database.
+  ACTIONLINT: github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+  PINACT: github.com/suzuki-shunsuke/pinact/v3/cmd/pinact@v3.3.2
+  YAMLFMT: github.com/google/yamlfmt/cmd/yamlfmt@v0.17.2
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.27.3
+          cache: false
+      - name: Install Go tools
+        # One module per `go install` when versions are given.
+        run: |
+          go install "$ACTIONLINT"
+          go install "$PINACT"
+          go install "$YAMLFMT"
+      # The runner's Python; a venv because Ubuntu's system Python refuses
+      # pip installs (PEP 668). The wheel works with any Python >= 3.11.
+      - name: Install zizmor
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --require-hashes --only-binary ":all:" -r .github/lint-requirements.txt
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+      - name: actionlint
+        run: actionlint
+      - name: zizmor
+        run: zizmor --format=github .github/workflows
+        env:
+          # Read-only token for online audits (e.g. known vulnerable actions).
+          GH_TOKEN: ${{ github.token }}
+      - name: pinact (actions must be pinned to commit SHAs)
+        run: pinact run --check
+      # Workflows only: Helm templates elsewhere are not plain YAML.
+      - name: yamlfmt
+        run: yamlfmt -lint .github
