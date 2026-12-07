@@ -12,4 +12,4 @@ images:
   - name: gke-api-app
     newName: asia-northeast1-docker.pkg.dev/infra-bootcamp-kaseken/images/gke-api/app
     # Updated by gke-api-build-image after the matching image has been pushed.
-    newTag: 8c41d88c23ccc71badc9c51b0fc0c4e8162ec512
+    newTag: ec9bfd975ea3aee367f3b23acdf50ea6dae07350
