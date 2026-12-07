@@ -6,7 +6,7 @@ on:
       - "trainings/gke-api/terraform/**"
       - ".github/workflows/check-terraform.yml"
   push:
-    branches: [main, feature/01-gke-api]
+    branches: [main]
     paths:
       - "trainings/gke-api/terraform/**"
       - ".github/workflows/check-terraform.yml"

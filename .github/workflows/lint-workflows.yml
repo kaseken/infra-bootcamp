@@ -4,7 +4,7 @@ on:
     paths:
       - ".github/**"
   push:
-    branches: [main, feature/01-gke-api]
+    branches: [main]
     paths:
       - ".github/**"
 # Nothing by default; each job requests only what it needs.

@@ -3,10 +3,7 @@
 name: gke-api-build-image
 on:
   push:
-    branches:
-      - main
-      # Only while the training is being developed; remove when merging to main.
-      - feature/01-gke-api
+    branches: [main]
     paths:
       - "trainings/gke-api/app/**"
       - ".github/workflows/gke-api-build-image.yml"

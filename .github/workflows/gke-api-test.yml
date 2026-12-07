@@ -7,7 +7,7 @@ on:
       - "trainings/gke-api/app/**"
       - ".github/workflows/gke-api-test.yml"
   push:
-    branches: [main, feature/01-gke-api]
+    branches: [main]
     paths:
       - "trainings/gke-api/app/**"
       - ".github/workflows/gke-api-test.yml"
